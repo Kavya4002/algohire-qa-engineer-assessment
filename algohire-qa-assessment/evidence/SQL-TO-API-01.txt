@@ -1,0 +1,24 @@
+Environment: Windows NT 10.0.26300.0 | Node v24.14.0 | Date: 2026-12-07 15:53 IST (+05:30)
+Target: https://restful-booker.herokuapp.com/booking
+
+1) Problem from SQL Audit (AUDIT-05): checkout < checkin (reversed dates)
+Request:
+POST https://restful-booker.herokuapp.com/booking
+Content-Type: application/json
+Accept: application/json
+{"firstname":"DataAudit","lastname":"ReversedDates","totalprice":8000,"depositpaid":false,"bookingdates":{"checkin":"2026-03-05","checkout":"2026-03-03"}}
+
+Response:
+200 OK
+{"bookingid":755,"booking":{"firstname":"DataAudit","lastname":"ReversedDates","totalprice":8000,"depositpaid":false,"bookingdates":{"checkin":"2026-03-05","checkout":"2026-03-03"}}}
+
+2) Problem from SQL Audit (AUDIT-02 / AUDIT-05 / AUDIT-10): zero totalprice + same-day checkout == checkin
+Request:
+POST https://restful-booker.herokuapp.com/booking
+Content-Type: application/json
+Accept: application/json
+{"firstname":"DataAudit","lastname":"ZeroPrice","totalprice":0,"depositpaid":false,"bookingdates":{"checkin":"2026-03-20","checkout":"2026-03-20"}}
+
+Response:
+200 OK
+{"bookingid":767,"booking":{"firstname":"DataAudit","lastname":"ZeroPrice","totalprice":0,"depositpaid":false,"bookingdates":{"checkin":"2026-03-20","checkout":"2026-03-20"}}}

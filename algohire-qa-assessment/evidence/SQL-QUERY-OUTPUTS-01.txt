@@ -1,0 +1,86 @@
+Environment: PostgreSQL (executed via PGlite) | Date: 2026-12-07 15:52 IST (+05:30)
+Reference "now": 2026-03-01 00:00
+
+=== REQ-1: Every room with confirmed booking count and total booked value ===
+room_id | room_number | room_type | confirmed_bookings | total_booked_value
+1       | '101'       | 'Single'  | 2                  | 17500
+2       | '102'       | 'Double'  | 3                  | 28000
+3       | '103'       | 'Twin'    | 1                  | 3800
+4       | '201'       | 'Family'  | 2                  | 40500
+5       | '202'       | 'Suite'   | 0                  | 0
+6       | '101'       | 'Double'  | 1                  | 4000
+7       | '203'       | 'Single'  | 0                  | 0
+
+=== REQ-2: Guests with >1 booking (GROUP BY + HAVING) ===
+guest_id | firstname | lastname | email                     | booking_count
+1        | 'Rahul'   | 'Verma'  | 'rahul.verma@example.com' | 2
+2        | 'Meera'   | 'Nair'   | 'meera.nair@example.com'  | 2
+6        | 'Daniel'  | 'Joseph' | 'daniel.joseph@example.com'| 2
+
+=== REQ-3: Rooms free 2026-03-12 to morning of 2026-03-14 ===
+room_id | room_number | room_type | price_per_night
+2       | '102'       | 'Double'  | 4000
+3       | '103'       | 'Twin'    | 3800
+4       | '201'       | 'Family'  | 6500
+5       | '202'       | 'Suite'   | null
+7       | '203'       | 'Single'  | 0
+
+=== REQ-4: Nights booked per room in March 2026 ===
+room_id | room_number | room_type | march_2026_nights
+1       | '101'       | 'Single'  | 7
+2       | '102'       | 'Double'  | 3
+3       | '103'       | 'Twin'    | 0
+4       | '201'       | 'Family'  | 3
+5       | '202'       | 'Suite'   | 0
+6       | '101'       | 'Double'  | 1
+7       | '203'       | 'Single'  | 0
+
+=== AUDIT-01: Duplicate room numbers ===
+room_number='101' | occurrences=2 | room_ids='1, 6'
+
+=== AUDIT-02: Rooms with NULL or <= 0 price_per_night ===
+id=5 ('202', 'Suite', price_per_night=null)
+id=7 ('203', 'Single', price_per_night=0)
+
+=== AUDIT-03: Duplicate guests differing only by email case ===
+normalized_email='rahul.verma@example.com' | cnt=2 | records='1:rahul.verma@example.com | 4:Rahul.Verma@example.com'
+
+=== AUDIT-04: Guests with missing phone or invalid email ===
+id=3 ('Arjun Mehta', phone=null)
+id=5 ('Fatima Khan', email='fatima.khanexample.com')
+
+=== AUDIT-05: Bookings with checkout <= checkin ===
+id=3 (room_id=2, checkin=2026-03-05, checkout=2026-03-03, nights=-2, totalprice=8000)
+id=4 (room_id=3, checkin=2026-03-20, checkout=2026-03-20, nights=0, totalprice=3800)
+
+=== AUDIT-06: Overlapping confirmed bookings on same room ===
+booking_1=1, booking_2=2, room_id=1 (2026-03-10..2026-03-14 overlaps 2026-03-12..2026-03-15)
+
+=== AUDIT-07: Bookings created after checkin date ===
+id=5 (room_id=4, guest_id=6, checkin=2026-02-10, created_at=2026-02-20 12:00)
+
+=== AUDIT-08: Orphaned FKs in bookings ===
+booking_id=6 -> room_id=9 (MISSING_ROOM)
+booking_id=7 -> guest_id=42 (MISSING_GUEST)
+
+=== AUDIT-09: Inconsistent booking status casing ===
+'Confirmed': 1 (id=8) | 'cancelled': 1 (id=9) | 'confirmed': 9 (ids 1,2,3,4,5,6,7,10,11)
+
+=== AUDIT-10: Booking totalprice mismatch vs (nights * price_per_night) ===
+booking_id=3 (nights=-2, totalprice=8000, expected=-8000)
+booking_id=4 (nights=0, totalprice=3800, expected=0)
+booking_id=8 (nights=3, totalprice=21000, expected=19500)
+
+=== AUDIT-11: Duplicate captured payments ===
+booking_id=2 | captured_count=2 | total_captured=15000 | payment_ids='2 ($7500), 3 ($7500)'
+
+=== AUDIT-12: Captured payment amount differs from booking totalprice ===
+payment_id=5 | booking_id=8 | paid_amount=25000 | booking_total=21000 | difference=4000
+
+=== AUDIT-13: Payment status vs booking status / depositpaid contradictions ===
+booking_id=9 | booking_status='cancelled' | depositpaid=true | payment_id=6 | payment_status='captured' | amount=7600
+booking_id=11 | booking_status='confirmed' | depositpaid=true | payment_id=8 | payment_status='failed' | amount=4000
+
+=== AUDIT-14: Orphaned FKs in payments and messages ===
+payment | record_id=7 | booking_id=15
+message | record_id=3 | guest_id=99

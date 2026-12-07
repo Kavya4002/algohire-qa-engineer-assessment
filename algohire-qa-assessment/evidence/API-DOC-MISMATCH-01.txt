@@ -1,0 +1,15 @@
+Environment: Windows NT 10.0.26300.0 | Node v24.14.0 | Date: 2026-12-07 13:13 IST (+05:30)
+Target: https://restful-booker.herokuapp.com
+Booking created: ID 5269 with checkin="2026-04-10", checkout="2026-04-12"
+
+1) Exact date query:
+Request: GET /booking?checkin=2026-04-10&checkout=2026-04-12
+Response: 200 OK
+Body: []
+
+2) One-day wider bounds query:
+Request: GET /booking?checkin=2026-04-09&checkout=2026-04-13
+Response: 200 OK
+Body: [{"bookingid":5269}]
+
+Finding: Query filtering uses strict > / < (exclusive) bounds rather than inclusive >= / <= bounds, causing exact-date searches to miss matching bookings.

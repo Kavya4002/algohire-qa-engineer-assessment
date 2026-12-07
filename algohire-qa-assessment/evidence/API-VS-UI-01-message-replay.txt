@@ -1,0 +1,21 @@
+Environment: Windows NT 10.0.26300.0 | Chrome 158.0.0.0 (Playwright MCP) | Date: 2026-12-07 13:11–13:13 IST (+05:30)
+Target: https://automationintesting.online
+
+1) Browser UI Capture (Send Us a Message form submission):
+Endpoint: POST https://automationintesting.online/ui-api/message
+Request Header: content-type: application/json
+UI Input Attributes:
+- ContactEmail: <input type="email"> (browser validates basic email syntax)
+- ContactPhone: <input type="tel">
+Response: 200 OK | {"success":true}
+
+2) API Replay & Variations (direct HTTP calls):
+- VALID_REPLAY -> 200 {"success":true}
+- SHORT_DESC_5CHARS ("Short") -> 400 ["Message must be between 20 and 2000 characters."]
+- BAD_EMAIL ("not-an-email") -> 400 ["must be a well-formed email address"]
+- NO_TLD_EMAIL ("a@b") -> 200 {"success":true}
+- ALPHA_PHONE ("not-a-phone-12345") -> 200 {"success":true}
+
+3) Booking API Cross-check:
+- POST https://automationintesting.online/ui-api/booking with reversed dates (checkin="2026-12-20", checkout="2026-12-10") -> 409 {"error":"Failed to create booking"}
+  (Website booking API rejects reversed dates, whereas restful-booker.herokuapp.com/booking accepts them with 200 OK.)

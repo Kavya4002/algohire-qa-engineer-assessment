@@ -1,0 +1,10 @@
+Newman Run Summary (2026-12-07 13:14 IST)
+Collection: api/collection.json
+Environment: api/environment.json (credentials injected at runtime via --env-var)
+
+iterations:   1 executed, 0 failed
+requests:    18 executed, 0 failed
+test-scripts:18 executed, 0 failed
+assertions:  40 executed, 0 failed
+total run duration: 7.4s
+average response time: 323ms [min: 205ms, max: 1610ms]

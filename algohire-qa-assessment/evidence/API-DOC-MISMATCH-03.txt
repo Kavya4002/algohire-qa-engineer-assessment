@@ -1,0 +1,13 @@
+Environment: Windows NT 10.0.26300.0 | Node v24.14.0 | Date: 2026-12-07 13:13 IST (+05:30)
+Target: https://restful-booker.herokuapp.com
+
+1) POST /booking with empty JSON {}
+Response: 500 Internal Server Error | Content-Type: text/plain; charset=utf-8
+Body: Internal Server Error
+(Contrast: PUT /booking/5269 with missing fields returns 400 Bad Request)
+
+2) POST /booking with checkout < checkin and negative totalprice
+Request Body:
+{"firstname":"BadDate","lastname":"Guest","totalprice":-500,"depositpaid":false,"bookingdates":{"checkin":"2026-05-10","checkout":"2026-05-01"}}
+Response: 200 OK | Content-Type: application/json; charset=utf-8
+Body: {"bookingid":5278,"booking":{"firstname":"BadDate","lastname":"Guest","totalprice":-500,"depositpaid":false,"bookingdates":{"checkin":"2026-05-10","checkout":"2026-05-01"}}}

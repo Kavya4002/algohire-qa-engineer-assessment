@@ -1,0 +1,43 @@
+{
+  "id": "b7c9d2e1-4f8a-4c3b-9e12-100000000001",
+  "name": "Restful-Booker QA Assessment Env (Sanitized)",
+  "values": [
+    {
+      "key": "baseUrl",
+      "value": "https://restful-booker.herokuapp.com",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "websiteBaseUrl",
+      "value": "https://automationintesting.online",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "authUsername",
+      "value": "",
+      "type": "secret",
+      "enabled": true
+    },
+    {
+      "key": "authPassword",
+      "value": "",
+      "type": "secret",
+      "enabled": true
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "secret",
+      "enabled": true
+    },
+    {
+      "key": "bookingId",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment"
+}

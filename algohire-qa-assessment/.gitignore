@@ -1,0 +1,30 @@
+# Secrets & environment files
+.env
+.env.*
+!.env.example
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Logs & temporary files
+*.log
+tmp/
+temp/
+
+# Automation dependencies & outputs
+automation/node_modules/
+automation/test-results/
+automation/playwright-report/
+automation/blob-report/
+automation/playwright/.cache/
+automation/playwright/.auth/
+automation/.env
+
+# Sensitive API exports (never commit raw tokens/auth)
+*.postman_globals.json
+*secret*
+*token*

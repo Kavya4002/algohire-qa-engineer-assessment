@@ -1,0 +1,32 @@
+Environment: Windows NT 10.0.26300.0 | Node v24.14.0 | Date: 2026-12-07 13:13 IST (+05:30)
+Target: https://restful-booker.herokuapp.com
+
+1) POST /auth (Valid credentials)
+Request: {"username":"<ADMIN_USER>","password":"<ADMIN_PASSWORD>"}
+Response: 200 OK | Content-Type: application/json; charset=utf-8
+Body: {"token":"<REDACTED_TOKEN>"}
+
+2) POST /auth (Wrong password)
+Request: {"username":"admin","password":"wrong"}
+Response: 200 OK | Content-Type: application/json; charset=utf-8
+Body: {"reason":"Bad credentials"}
+
+3) POST /auth (Empty body {})
+Response: 200 OK | Content-Type: application/json; charset=utf-8
+Body: {"reason":"Bad credentials"}
+
+4) PUT /booking/5269 (Missing auth)
+Response: 403 Forbidden | Content-Type: text/plain; charset=utf-8
+Body: Forbidden
+
+5) PUT /booking/5269 (Invalid Cookie: token=badtoken123)
+Response: 403 Forbidden | Content-Type: text/plain; charset=utf-8
+Body: Forbidden
+
+6) PUT /booking/5269 (Authorization: Bearer <REDACTED_TOKEN>)
+Response: 403 Forbidden | Content-Type: text/plain; charset=utf-8
+Body: Forbidden
+
+7) GET /booking/5269 (Public endpoint with invalid Cookie: token=badtoken123)
+Response: 200 OK | Content-Type: application/json; charset=utf-8
+Body: {"firstname":"TestUser","lastname":"Algohire","totalprice":2500,"depositpaid":true,"bookingdates":{"checkin":"2026-04-10","checkout":"2026-04-12"},"additionalneeds":"Breakfast"}

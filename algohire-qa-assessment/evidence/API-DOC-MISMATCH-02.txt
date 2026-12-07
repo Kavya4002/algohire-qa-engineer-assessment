@@ -1,0 +1,24 @@
+Environment: Windows NT 10.0.26300.0 | Node v24.14.0 | Date: 2026-12-07 13:13 IST (+05:30)
+Target: https://restful-booker.herokuapp.com
+
+1) Accept: application/xml on GET /booking/5269
+Response: 200 OK
+Response Header Content-Type: text/html; charset=utf-8  (Expected: application/xml or text/xml)
+Body:
+<?xml version='1.0'?>
+<booking>
+    <firstname>TestUser</firstname>
+    <lastname>Algohire</lastname>
+    <totalprice>2500</totalprice>
+    <depositpaid>true</depositpaid>
+    <bookingdates>
+        <checkin>2026-04-10</checkin>
+        <checkout>2026-04-12</checkout>
+    </bookingdates>
+    <additionalneeds>Breakfast</additionalneeds>
+</booking>
+
+2) Accept: text/plain on GET /booking/5269
+Response: 418 I'm a teapot | Content-Type: text/plain; charset=utf-8
+Body: I'm a Teapot
+Finding: Undocumented 418 status code returned instead of 406 Not Acceptable.
